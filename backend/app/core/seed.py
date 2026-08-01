@@ -28,7 +28,7 @@ def seed():
                 db.flush()
             role_map[r["name"]] = existing
 
-        admin_email = "admin@kb-chatbot.local"
+        admin_email = "admin@kb-chatbot.com"
         if not db.query(User).filter_by(email=admin_email).first():
             # Password hashing utility lands in Phase 3 (Auth); using a
             # placeholder marker here so Phase 3 can re-hash it properly.

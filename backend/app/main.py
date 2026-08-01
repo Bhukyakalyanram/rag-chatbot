@@ -7,6 +7,8 @@ are added in later phases (Phase 3: Auth & RBAC, Phase 4: Ingestion, etc.)
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api import auth
+
 app = FastAPI(
     title="Knowledge Base Chatbot (RAG)",
     description="Retrieval-augmented chatbot for company knowledge bases.",
@@ -27,6 +29,9 @@ def health_check():
     return {"status": "ok", "service": "kb-chatbot-api"}
 
 
-# Routers will be included here starting Phase 3:
-# from app.api import auth, documents, chat, feedback, analytics
-# app.include_router(auth.router)
+app.include_router(auth.router)
+# Further routers included as each phase adds them:
+# app.include_router(documents.router)   # Phase 4
+# app.include_router(chat.router)        # Phase 5/6
+# app.include_router(feedback.router)    # Phase 7
+# app.include_router(admin.router)       # Phase 8
