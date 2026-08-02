@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge Base Chatbot</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ================= LOGIN VIEW ================= -->
+<div id="login-view" class="view">
+  <div class="login-card">
+    <h1>Knowledge Base Chatbot</h1>
+    <p class="subtitle">Sign in to continue</p>
+    <form id="login-form">
+      <label>Email</label>
+      <input type="email" id="login-email" required placeholder="you@example.com" value="admin@kb-chatbot.com">
+      <label>Password</label>
+      <input type="password" id="login-password" required placeholder="••••••••" value="ChangeMe123!">
+      <button type="submit">Log In</button>
+      <p class="error" id="login-error"></p>
+    </form>
+    <div class="login-help">
+      <p>Default admin: <code>admin@kb-chatbot.com</code> / <code>ChangeMe123!</code></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= APP SHELL ================= -->
+<div id="app-view" class="view hidden">
+  <header class="topbar">
+    <div class="brand">Knowledge Base Chatbot</div>
+    <nav id="main-nav"></nav>
+    <div class="user-info">
+      <span id="current-user-label"></span>
+      <button id="logout-btn" class="link-btn">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Chat tab -->
+    <section id="tab-chat" class="tab">
+      <div class="chat-layout">
+        <div class="chat-window" id="chat-window"></div>
+        <form id="chat-form" class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="Ask a question..." autocomplete="off" required>
+          <button type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Documents tab (admin/manager) -->
+    <section id="tab-documents" class="tab hidden">
+      <h2>Documents</h2>
+      <form id="upload-form" class="card">
+        <h3>Upload a document</h3>
+        <label>Title</label>
+        <input type="text" id="doc-title" required>
+        <label>Source type</label>
+        <select id="doc-source-type">
+          <option value="faq">FAQ / Markdown</option>
+          <option value="markdown">Markdown</option>
+          <option value="pdf">PDF</option>
+          <option value="docx">DOCX</option>
+          <option value="web">Web</option>
+        </select>
+        <label>Access role (minimum role required to retrieve this content)</label>
+        <select id="doc-access-role">
+          <option value="customer">customer (public)</option>
+          <option value="staff">staff</option>
+          <option value="manager">manager</option>
+          <option value="admin">admin</option>
+        </select>
+        <label>File</label>
+        <input type="file" id="doc-file" required>
+        <button type="submit">Upload</button>
+        <p class="success" id="upload-success"></p>
+      </form>
+
+      <div class="card">
+        <h3>All documents</h3>
+        <button id="refresh-docs-btn" class="secondary-btn">Refresh</button>
+        <table class="data-table">
+          <thead><tr><th>Title</th><th>Type</th><th>Access</th><th>Status</th><th>Version</th><th>Uploaded</th><th></th></tr></thead>
+          <tbody id="documents-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Review Queue tab (admin/manager) -->
+    <section id="tab-review" class="tab hidden">
+      <h2>Answer Review Queue</h2>
+      <p class="hint">Bot answers flagged by low confidence or negative user feedback.</p>
+      <label class="inline-check"><input type="checkbox" id="include-reviewed-check"> Show resolved items too</label>
+      <button id="refresh-queue-btn" class="secondary-btn">Refresh</button>
+      <table class="data-table">
+        <thead><tr><th>Answer</th><th>Confidence</th><th>Negative Feedback</th><th>Status</th><th></th></tr></thead>
+        <tbody id="review-queue-table-body"></tbody>
+      </table>
+    </section>
+
+    <!-- Users tab (admin/manager) -->
+    <section id="tab-users" class="tab hidden">
+      <h2>Users</h2>
+      <button id="refresh-users-btn" class="secondary-btn">Refresh</button>
+      <table class="data-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Department</th><th>Active</th><th></th></tr></thead>
+        <tbody id="users-table-body"></tbody>
+      </table>
+    </section>
+
+    <!-- Dashboard tab (admin/manager) -->
+    <section id="tab-dashboard" class="tab hidden">
+      <h2>Overview</h2>
+      <button id="refresh-summary-btn" class="secondary-btn">Refresh</button>
+      <div class="stats-grid" id="summary-stats"></div>
+    </section>
+  </main>
+</div>
+
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
