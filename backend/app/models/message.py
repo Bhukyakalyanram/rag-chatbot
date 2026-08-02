@@ -1,7 +1,7 @@
 import enum
 import uuid
 
-from sqlalchemy import Text, ForeignKey, Enum, Float
+from sqlalchemy import Text, ForeignKey, Enum, Float, Boolean
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -25,6 +25,8 @@ class Message(Base, UUIDPKMixin, TimestampMixin):
 
     # Only set for bot messages (Phase 6: generation + guardrails)
     confidence_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    needs_review: Mapped[bool] = mapped_column(Boolean, default=False)
+    reviewed: Mapped[bool] = mapped_column(Boolean, default=False)
 
     citations = relationship("Citation", back_populates="message", cascade="all, delete-orphan")
     feedback_entries = relationship("Feedback", back_populates="message", cascade="all, delete-orphan")

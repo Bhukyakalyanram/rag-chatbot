@@ -40,6 +40,7 @@ def run_chat_turn(db: Session, *, conversation: Conversation, user: User, questi
             sender=Sender.bot,
             content=verdict.refusal_reason,
             confidence_score=verdict.confidence_score,
+            needs_review=True,
         )
         db.add(bot_message)
         db.commit()
@@ -58,6 +59,7 @@ def run_chat_turn(db: Session, *, conversation: Conversation, user: User, questi
         sender=Sender.bot,
         content=answer_text,
         confidence_score=verdict.confidence_score,
+        needs_review=verdict.needs_review,
     )
     db.add(bot_message)
     db.flush()
