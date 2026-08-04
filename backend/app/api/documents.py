@@ -1,6 +1,9 @@
+import logging
+import os
+import threading
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, status
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, status, BackgroundTasks
 from sqlalchemy.orm import Session
 
 from app.core.deps import get_db, get_current_user, require_role
@@ -10,6 +13,8 @@ from app.models.document import SourceType, DocumentStatus
 from app.schemas.document import DocumentOut, ChunkOut, CollectionCreate, CollectionOut
 from app.workers.tasks import save_upload, ingest_document_task
 from app.services.retrieval.vector_store import delete_document_vectors
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(tags=["documents"])
 
@@ -43,6 +48,7 @@ def upload_document(
     access_role: str = Form("customer"),
     collection_id: uuid.UUID | None = Form(None),
     file: UploadFile = File(...),
+    background_tasks: BackgroundTasks = BackgroundTasks(),
     db: Session = Depends(get_db),
     current_user: User = Depends(require_role("admin", "manager")),
 ):
@@ -58,13 +64,41 @@ def upload_document(
     db.commit()
     db.refresh(document)
 
-    content = file.file.read()
-    saved_path = save_upload(str(document.id), file.filename or "upload", content)
+    import time
+    t0 = time.perf_counter()
+    # UploadFile is already a spooled file; stream it to permanent storage so
+    # a large upload is not held twice in API-process memory.
+    file.file.seek(0)
+    saved_path = save_upload(str(document.id), file.filename or "upload", file.file)
+    t1 = time.perf_counter()
+
     document.source_uri = saved_path
     db.commit()
 
+    perf_metrics = {
+        "receive_file": 0.0,
+        "save_file": t1 - t0,
+        "file_size": os.path.getsize(saved_path),
+        "total_start": t0,
+    }
+
     # Queue async ingestion (Celery worker picks this up; FR-5)
-    ingest_document_task.delay(str(document.id), saved_path)
+    try:
+        # Pass metrics to celery if possible, but celery tasks args must be serializable.
+        ingest_document_task.delay(str(document.id), saved_path, perf_metrics)
+    except Exception as celery_err:
+        logger.warning(
+            "Celery task queueing failed (Redis might be offline). "
+            "Falling back to background thread ingestion. Error: %s",
+            celery_err,
+        )
+        t = threading.Thread(
+            target=ingest_document_task,
+            args=(str(document.id), saved_path, perf_metrics),
+            daemon=True,
+        )
+        t.start()
+
 
     record_audit(db, user_id=current_user.id, action="document.upload", entity_type="Document", entity_id=document.id)
     return document
@@ -109,13 +143,24 @@ def get_document_chunks(
 def delete_document(
     document_id: uuid.UUID,
     db: Session = Depends(get_db),
-    current_user: User = Depends(require_role("admin")),
+    current_user: User = Depends(require_role("admin", "manager")),
 ):
     document = db.query(Document).filter(Document.id == document_id).first()
     if not document:
         raise HTTPException(status_code=404, detail="Document not found")
 
-    delete_document_vectors(str(document_id))
-    db.delete(document)  # cascades to chunks -> embeddings (see Document/Chunk relationship)
+    # Fast bulk delete child rows to bypass ORM cascades and FK constraints
+    from app.models import Citation, Embedding, Chunk
+    db.query(Citation).filter(Citation.document_id == document_id).delete(synchronize_session=False)
+    db.query(Embedding).filter(
+        Embedding.chunk_id.in_(db.query(Chunk.id).filter(Chunk.document_id == document_id))
+    ).delete(synchronize_session=False)
+    db.query(Chunk).filter(Chunk.document_id == document_id).delete(synchronize_session=False)
+    db.delete(document)
     record_audit(db, user_id=current_user.id, action="document.delete", entity_type="Document", entity_id=document_id, commit=False)
     db.commit()
+
+    # Delete vectors in a true background thread — does not block the HTTP response.
+    doc_id_str = str(document_id)
+    t = threading.Thread(target=delete_document_vectors, args=(doc_id_str,), daemon=True)
+    t.start()

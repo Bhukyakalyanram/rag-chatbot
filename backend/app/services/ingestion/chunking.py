@@ -3,25 +3,23 @@ Chunking strategy: split cleaned text into overlapping word-count windows.
 Configurable size/overlap per FR-3.
 """
 
-DEFAULT_CHUNK_SIZE = 220   # words
-DEFAULT_OVERLAP = 40       # words
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+
+DEFAULT_CHUNK_SIZE = 800   # characters
+DEFAULT_OVERLAP = 200      # characters
 
 
 def chunk_text(text: str, chunk_size: int = DEFAULT_CHUNK_SIZE, overlap: int = DEFAULT_OVERLAP) -> list[str]:
     if overlap >= chunk_size:
         raise ValueError("overlap must be smaller than chunk_size")
 
-    words = text.split()
-    if not words:
+    if not text.strip():
         return []
 
-    chunks = []
-    start = 0
-    step = chunk_size - overlap
-    while start < len(words):
-        window = words[start:start + chunk_size]
-        chunks.append(" ".join(window))
-        if start + chunk_size >= len(words):
-            break
-        start += step
-    return chunks
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=chunk_size,
+        chunk_overlap=overlap,
+        separators=["\n\n", "\n", ".", " ", ""],
+        length_function=len,
+    )
+    return splitter.split_text(text)

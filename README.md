@@ -18,7 +18,7 @@ DevOps/deployment automation, expanded test suite, and final packaging
 | Frontend | HTML/CSS/JavaScript |
 | Database | PostgreSQL |
 | Auth | JWT + RBAC (admin, staff, manager, customer/user) |
-| AI / RAG | LangChain / LangGraph, ChromaDB (or Pinecone), OpenAI/Anthropic |
+| AI / RAG | LangChain / LangGraph, Qdrant (or Pinecone), OpenAI/Anthropic |
 | Background jobs | Celery + Redis |
 | DevOps | Docker, docker-compose, GitHub Actions, AWS (EC2/ECS + RDS + S3) |
 
@@ -40,11 +40,10 @@ kb-chatbot/
 │   ├── alembic/             # DB migrations
 │   └── requirements.txt
 ├── frontend/
-│   ├── public/
-│   └── src/
-│       ├── pages/
-│       ├── components/
-│       └── styles/
+│   └── public/
+│       ├── css/
+│       ├── js/
+│       └── index.html
 ├── infra/
 │   └── docker/              # Dockerfiles, docker-compose
 ├── docs/

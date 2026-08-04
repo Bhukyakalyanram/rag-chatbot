@@ -11,6 +11,7 @@ class ChatRequest(BaseModel):
     conversation_id: uuid.UUID | None = None
     message: str = Field(min_length=1)
     top_k: int = Field(default=5, ge=1, le=20)
+    document_ids: list[uuid.UUID] | None = None  # when set, retrieval is scoped to these docs only
 
 
 class CitationOut(BaseModel):
@@ -49,6 +50,7 @@ class ConversationOut(BaseModel):
     channel: str
     status: ConversationStatus
     created_at: datetime
+    preview: str | None = None   # first user message, truncated — populated by the API
 
     class Config:
         from_attributes = True

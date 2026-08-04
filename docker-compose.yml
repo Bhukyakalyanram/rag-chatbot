@@ -1,0 +1,124 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: kb_chatbot_db
+    environment:
+      POSTGRES_USER: kb_admin
+      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: kb_chatbot
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kb_admin -d kb_chatbot"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: kb_chatbot_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: kb_chatbot_qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      # The Qdrant image does not include curl. Bash's TCP socket support
+      # verifies that its HTTP service is accepting connections instead.
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/6333'"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kb_chatbot_api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./frontend:/frontend
+      - uploads_data:/data/uploads
+    environment:
+      - APP_ENV=development
+      - DATABASE_URL=postgresql://kb_admin:change-me@db:5432/kb_chatbot
+      - REDIS_URL=redis://redis:6379/0
+      - VECTOR_DB_PROVIDER=qdrant
+      - QDRANT_URL=http://qdrant:6333
+      - LLM_PROVIDER=ollama
+      - EMBEDDING_PROVIDER=local
+    env_file:
+      - ./backend/.env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    command: bash -c "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kb_chatbot_worker
+    volumes:
+      - ./backend:/app
+      - uploads_data:/data/uploads
+    environment:
+      - APP_ENV=development
+      - DATABASE_URL=postgresql://kb_admin:change-me@db:5432/kb_chatbot
+      - REDIS_URL=redis://redis:6379/0
+      - VECTOR_DB_PROVIDER=qdrant
+      - QDRANT_URL=http://qdrant:6333
+      - LLM_PROVIDER=ollama
+      - EMBEDDING_PROVIDER=local
+    env_file:
+      - ./backend/.env
+    depends_on:
+      redis:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+    command: celery -A app.workers.celery_app worker --loglevel=info
+
+  frontend:
+    image: node:20-alpine
+    container_name: kb_chatbot_frontend
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/react-app:/app
+      - react_node_modules:/app/node_modules
+    environment:
+      - VITE_API_PROXY_TARGET=http://api:8000
+    depends_on:
+      api:
+        condition: service_started
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+
+volumes:
+  postgres_data:
+  redis_data:
+  qdrant_data:
+  uploads_data:
+  react_node_modules:

@@ -27,6 +27,7 @@ class FeedbackOut(BaseModel):
 class ReviewQueueItem(BaseModel):
     message_id: uuid.UUID
     conversation_id: uuid.UUID
+    context_question: str
     content: str
     confidence_score: float | None
     reviewed: bool

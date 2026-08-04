@@ -13,9 +13,9 @@ def clean_text(text: str) -> str:
 
 
 def extract_pdf(file_bytes: bytes) -> str:
-    from pypdf import PdfReader
-    reader = PdfReader(io.BytesIO(file_bytes))
-    pages = [page.extract_text() or "" for page in reader.pages]
+    import fitz  # PyMuPDF
+    doc = fitz.open("pdf", file_bytes)
+    pages = [page.get_text() for page in doc]
     return clean_text("\n\n".join(pages))
 
 

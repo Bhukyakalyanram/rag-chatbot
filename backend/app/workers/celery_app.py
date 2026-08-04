@@ -14,6 +14,9 @@ celery_app.conf.update(
     accept_content=["json"],
     result_serializer="json",
     task_track_started=True,
+    broker_connection_timeout=1.0,
+    broker_connection_retry=False,
+    broker_connection_retry_on_startup=False,
 )
 
 # Ensure tasks module is registered

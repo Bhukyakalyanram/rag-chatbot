@@ -1,0 +1,94 @@
+Python OOP Notes
+Class, Object, self, Method Overloading & Method Overriding
+A concise, example-driven guide to Object-Oriented Programming fundamentals in Python.
+
+1. Introduction to OOP
+Object-Oriented Programming (OOP) is a programming style that organizes code around objects —
+real-world entities that bundle together data (attributes) and behaviour (methods). Python is a fully
+object-oriented language: everything in Python, from integers to functions, is actually an object.
+• Class — a blueprint/template used to create objects.
+• Object — an instance of a class; the actual entity created from the blueprint.
+• self — a reference to the current object, used inside a class to access its own attributes and
+methods.
+
+The four pillars of OOP are:
+• Encapsulation — bundling data and methods together, restricting direct access to some data.
+• Inheritance — a class acquiring properties and behaviour from another class.
+• Polymorphism — the same method name behaving differently based on context (includes
+overloading and overriding).
+• Abstraction — hiding complex implementation details and exposing only what is necessary.
+
+2. Class and Object
+2.1 What is a Class?
+A class is defined using the class keyword. It does not occupy memory until an object is created from
+it. Think of a class as a 'Car' design and objects as actual cars built from that design.
+class Car:
+    # class attribute (shared by all objects)
+    wheels = 4
+
+    # constructor - runs automatically when an object is created
+    def __init__(self, brand, color):
+        self.brand = brand # instance attribute
+        self.color = color # instance attribute
+
+    def display_info(self):
+        print(f"{self.color} {self.brand} car with {self.wheels} wheels")
+
+2.2 What is an Object?
+An object is created by calling the class as if it were a function. Each object has its own copy of
+instance attributes, but shares class attributes and methods.
+car1 = Car("Toyota", "Red")
+car2 = Car("Honda", "Blue")
+car1.display_info() # Output: Red Toyota car with 4 wheels
+
+3. The self Keyword
+self represents the current instance of the class. It is the first parameter of every instance method
+and is used to access the object's own attributes and methods. Python passes it automatically — you
+never pass it explicitly when calling a method.
+
+4. Constructors: __init__
+The __init__ method is a special (dunder) method that runs automatically the moment an object is
+created. It is used to initialize instance attributes.
+
+5. Encapsulation
+Encapsulation means bundling data and the methods that operate on it inside a single unit (the
+class), and restricting direct access to some of an object's components. Python does not have strict
+'private' members like Java, but uses naming conventions:
+• public — self.name — accessible from anywhere.
+• protected (convention only) — self._name — a single leading underscore signals 'internal
+use'.
+• private (name-mangled) — self.__name — a double leading underscore triggers name
+mangling.
+
+6. Inheritance
+Inheritance lets a class (child/subclass) acquire the attributes and methods of another class
+(parent/superclass), promoting code reuse. Python supports single, multiple, and multilevel
+inheritance.
+
+7. Polymorphism
+Polymorphism means 'many forms' — the same interface (method name or operator) behaves
+differently depending on the object or data it acts on. Method overloading and method overriding
+are both forms of polymorphism.
+
+8. Abstraction
+Abstraction hides internal implementation details and exposes only the essential features. In Python
+this is commonly done with the abc (Abstract Base Class) module, which forces subclasses to
+implement certain methods.
+
+10. Method Overloading
+Method overloading means defining multiple methods with the same name but different parameters
+(number or type), so the correct version runs depending on how it is called.
+Note: Python does not support true method overloading like Java or C++. If you define two methods
+with the same name, the second definition simply overwrites the first. Python achieves
+overloading-like behaviour using default arguments, *args/**kwargs, or the singledispatchmethod
+decorator.
+
+11. Method Overriding
+Method overriding happens when a child (subclass) defines a method with the same name and
+signature as a method already defined in its parent (superclass). The child's version replaces
+(overrides) the parent's version when called on a child object. This enables runtime polymorphism
+— real overloading of behaviour across a class hierarchy.
+
+12. Overloading vs Overriding
+Method Overloading: Same method name, different parameters. Occurs within the same class. Not natively supported in Python. Simulated using default args / *args / singledispatch. Resolved at compile time in languages like Java (static/compile-time polymorphism).
+Method Overriding: Same method name, same parameters. Occurs between parent and child classes. Fully supported in Python. Achieved simply by redefining the method in a subclass. Resolved at run time (run-time polymorphism).

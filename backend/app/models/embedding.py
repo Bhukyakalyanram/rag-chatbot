@@ -10,7 +10,7 @@ from app.models.base import UUIDPKMixin, TimestampMixin
 
 class Embedding(Base, UUIDPKMixin, TimestampMixin):
     """
-    Pointer to a chunk's vector in the vector database (ChromaDB/Pinecone).
+    Pointer to a chunk's vector in the vector database (Qdrant/Pinecone).
     The actual float vector lives in the vector store, not Postgres;
     `vector_ref` is the id used to look it up there.
     """

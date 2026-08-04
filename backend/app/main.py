@@ -9,9 +9,8 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 
-from app.api import auth, documents, retrieval, chat, feedback, users, admin
+from app.api import auth, documents, retrieval, chat, feedback, users, admin, analytics
 
 app = FastAPI(
     title="Knowledge Base Chatbot (RAG)",
@@ -40,9 +39,6 @@ app.include_router(chat.router)
 app.include_router(feedback.router)
 app.include_router(users.router)
 app.include_router(admin.router)
+app.include_router(analytics.router)
 
-# Serve the Phase 8 dashboard/chat frontend as static files.
-# backend/app/main.py -> ../../frontend/public
-FRONTEND_DIR = Path(__file__).resolve().parent.parent.parent / "frontend" / "public"
-if FRONTEND_DIR.exists():
-    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
+

@@ -21,7 +21,7 @@ class Chunk(Base, UUIDPKMixin):
     chunk_metadata: Mapped[dict] = mapped_column(JSONB, default=dict)  # page no., section heading, etc.
 
     embedding = relationship("Embedding", back_populates="chunk", uselist=False, cascade="all, delete-orphan")
-    citations = relationship("Citation", back_populates="chunk")
+    citations = relationship("Citation", back_populates="chunk", cascade="all, delete-orphan")
 
     def __repr__(self) -> str:
         return f"<Chunk {self.document_id}#{self.chunk_index}>"

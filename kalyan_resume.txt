@@ -1,0 +1,87 @@
+Kalyan Ram Bhukya
+Full Stack Developer | Node.js | React.js | TypeScript | System Design | AWS
+kalyanrambhukya0126@gmail.com | +91 78159 91935 | LinkedIn | GitHub | LeetCode
+PROFESSIONAL SUMMARY
+Results-driven Full Stack Developer and final-year B.Tech student at IIIT Ranchi (IoT and Embedded Systems) 
+with hands-on experience building scalable, production-grade web applications. Proven ability to design and 
+deliver end-to-end systems, from REST API and microservices architecture to responsive React.js frontends, 
+handling 1,000+ concurrent users at sub-500 ms latency. Reduced database query latency by 40% through 
+strategic indexing and Redis caching, and achieved 100% payment processing reliability using Stripe with 
+idempotent workflows. Strong problem-solving and communication skills with a LeetCode Knight ranking (2075 
+rating, 400+ problems solved). Experienced in Agile development, collaborative code reviews, system design, 
+and test-driven development. Actively seeking an SDE-1 or Junior Full Stack Developer role.
+TECHNICAL SKILLS
+Languages JavaScript (ES6+), TypeScript, Python, SQL, HTML5, CSS3
+Backend Node.js, Express.js, REST APIs, GraphQL, WebSockets, Socket.io, JWT, RBAC, 
+OOP, System Design
+Frontend React.js, Next.js, Redux, Tailwind CSS, Figma, Performance Optimisation, 
+Responsive Design
+Databases MongoDB, PostgreSQL, MySQL, Redis, Indexing, Query Optimisation, Schema 
+Design
+Testing Vitest, Postman, Unit Testing, Integration Testing, Test-driven Development
+Cloud / DevOps AWS (EC2, S3, Lambda), Docker, Kubernetes, CI/CD, GitHub Actions, Git, Linux
+Architecture Microservices, Event-driven Architecture, Caching, Load Balancing, Distributed 
+Systems, Scalability
+Practices Agile, Scrum, Code Reviews, ACID Compliance, Idempotent Operations, 
+Encryption, Version Control
+PROFESSIONAL EXPERIENCE
+Full Stack Developer Intern | Hooman Group Ltd | Remote | LOR Sep 2025 to Feb 2026
+• Designed and deployed RESTful microservices in Node.js and Express.js for a real-time data platform 
+following Agile sprint cycles, reducing data inconsistency incidents by 45% and improving overall system 
+reliability.
+• Performed SQL query profiling and introduced compound indexes alongside a Redis caching layer, 
+boosting API throughput by 30% and cutting average response time from 850 ms to under 600 ms.
+• Engineered centralised async error-handling middleware with structured logging and automatic retry logic, 
+cutting unhandled runtime failures by 50% across all service modules.
+• Implemented distributed transaction workflows using two-phase commit patterns with ACID compliance, 
+ensuring zero data loss across five interdependent microservices under concurrent load.
+• Wrote unit and integration tests using Vitest, achieving 80% code coverage on core service modules and 
+reducing regression bugs by 35% across sprint releases.
+• Participated in daily standups, peer code reviews, and Git-based version control workflows, maintaining 
+CI/CD pipelines via GitHub Actions and Docker.
+Frontend Developer Intern | EazyByts Technologies | Ranchi Jun 2025 to Jul 2025
+• Architected a reusable React.js component library following Atomic Design and OOP principles with 
+Tailwind CSS, reducing redundant UI code by 40% and cutting deployment cycle time by 30%.
+• Refactored global state management using Redux Toolkit and memoised custom hooks, eliminating 
+unnecessary re-renders and sustaining smooth UI performance for 1,000+ simultaneous users.
+• Improved Lighthouse performance score from 68 to 91 through lazy loading, code splitting, and image 
+optimisation, achieving significant Core Web Vitals improvements.
+KEY PROJECTS
+FoundIt: Lost and Found Item Recovery Platform GitHub | TypeScript, Node.js, Express.js, React.js, 
+MongoDB, Redis, Docker, Socket.io, Vitest
+• Architected an event-driven real-time notification engine using Socket.io and WebSockets, supporting 
+1,000+ concurrent connections at under 500 ms latency with a 35% improvement over the polling-based 
+baseline.
+• Applied system design principles to build a MongoDB schema with compound and geospatial indexes, 
+reducing average query latency from 1.2 seconds to 720 ms across 50,000+ records.
+• Introduced a Redis pub/sub caching layer in front of MongoDB, reducing database load by 60% and 
+enabling sustained throughput of 5,000+ messages per minute under peak load.
+• Containerised the full stack using Docker and deployed on AWS EC2 with Nginx reverse proxy and HTTPS, 
+achieving 99.9% uptime. Wrote Vitest test suites covering all critical API routes.
+Prescripto: Healthcare Appointment and Telemedicine System GitHub | MERN Stack, TypeScript, 
+Express.js, MongoDB, Docker, AWS, Stripe, Cloudinary, Vitest
+• Built a high-concurrency appointment orchestration engine handling 200+ simultaneous booking requests at 
+under 500 ms P95 latency with zero downtime, using Node.js cluster mode and MongoDB connection 
+pooling.
+• Implemented three-role access control system (Admin, Doctor, Patient) with JWT refresh-token rotation, 
+bcrypt password hashing, OOP-based service architecture, and a tamper-proof audit trail.
+• Integrated Stripe Checkout with idempotent webhook-based payment confirmation, achieving 100% 
+payment success rate across 500+ test transactions with automatic failure recovery and retry handling.
+• Built secure document storage using Cloudinary with server-side validation and transformation pipelines, 
+reducing average upload latency by 25% and maintaining 85% test coverage using Vitest and Postman.
+EDUCATION
+B.Tech in Electronics and Communication Engineering (IoT and 
+Embedded Systems)
+Indian Institute of Information Technology (IIIT) Ranchi
+Relevant Coursework: Data Structures and Algorithms, Object-Oriented 
+Programming, Computer Networks, Operating Systems, Database Management 
+Systems
+2022 to 2026
+CGPA: 7.98 / 10
+CERTIFICATIONS AND ACHIEVEMENTS
+LeetCode Knight: 2075 Rating, 400+ problems 
+solved
+ACE Certified: Multicloud Network Associate
+Meta Frontend Developer Professional Certificate
+Postman API Testing and Development 
+Certification

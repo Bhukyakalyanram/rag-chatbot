@@ -74,18 +74,27 @@ def review_queue(
 
     rows = query.order_by(Message.created_at.desc()).all()
 
-    return [
-        ReviewQueueItem(
-            message_id=m.id,
-            conversation_id=m.conversation_id,
-            content=m.content,
-            confidence_score=m.confidence_score,
-            reviewed=m.reviewed,
-            created_at=m.created_at,
-            negative_feedback_count=neg_count,
+    results = []
+    for m, neg_count in rows:
+        prev = db.query(Message).filter(
+            Message.conversation_id == m.conversation_id, 
+            Message.created_at < m.created_at,
+            Message.sender == "user"
+        ).order_by(Message.created_at.desc()).first()
+        
+        results.append(
+            ReviewQueueItem(
+                message_id=m.id,
+                conversation_id=m.conversation_id,
+                context_question=prev.content if prev else "",
+                content=m.content,
+                confidence_score=m.confidence_score,
+                reviewed=m.reviewed,
+                created_at=m.created_at,
+                negative_feedback_count=neg_count,
+            )
         )
-        for m, neg_count in rows
-    ]
+    return results
 
 
 @router.post("/feedback/review-queue/{message_id}/resolve", status_code=status.HTTP_204_NO_CONTENT)

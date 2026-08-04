@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "D:\Downloads\kb-chatbot-phase0-8\kb-chatbot\backend\healthcheck.py", line 24, in <module>
+    check("Backend API", PASS, "http://localhost:8000 \u2192 OK")
+  File "D:\Downloads\kb-chatbot-phase0-8\kb-chatbot\backend\healthcheck.py", line 17, in check
+    print(f"{icon}  {name:<35} {detail}")
+  File "C:\Users\KALYANRAM\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2705' in position 0: character maps to <undefined>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\Downloads\kb-chatbot-phase0-8\kb-chatbot\backend\healthcheck.py", line 28, in <module>
+    check("Backend API", FAIL, str(e))
+  File "D:\Downloads\kb-chatbot-phase0-8\kb-chatbot\backend\healthcheck.py", line 17, in check
+    print(f"{icon}  {name:<35} {detail}")
+  File "C:\Users\KALYANRAM\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u274c' in position 0: character maps to <undefined>

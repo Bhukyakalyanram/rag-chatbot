@@ -21,12 +21,23 @@ class Settings(BaseSettings):
 
     VECTOR_DB_PROVIDER: str = "chroma"
     CHROMA_PERSIST_DIR: str = "/data/chroma"
+    QDRANT_URL: str | None = None
+    QDRANT_PERSIST_DIR: str = "/data/qdrant"
+    QDRANT_API_KEY: str | None = None
+    QDRANT_COLLECTION_NAME: str = "kb_chunks"
     PINECONE_API_KEY: str | None = None
     PINECONE_ENVIRONMENT: str | None = None
 
     LLM_PROVIDER: str = "openai"
+    # Embeddings are intentionally configured separately from chat generation.
+    # Keeping this local by default avoids blocking uploads when Ollama is not
+    # reachable from the worker container.
+    EMBEDDING_PROVIDER: str = "local"
+    OLLAMA_URL: str = "http://localhost:11434"
+    OLLAMA_EMBEDDING_TIMEOUT_SECONDS: float = 10.0
     OPENAI_API_KEY: str | None = None
     ANTHROPIC_API_KEY: str | None = None
+    COHERE_API_KEY: str | None = None
 
     REDIS_URL: str = "redis://localhost:6379/0"
 
